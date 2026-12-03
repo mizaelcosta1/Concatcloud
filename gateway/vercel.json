@@ -1,7 +1,7 @@
 {
   "framework": null,
   "functions": {
-    "api/gateway.js": {
+    "api/gateway.cjs": {
       "maxDuration": 120
     }
   },
@@ -22,5 +22,6 @@
       "source": "/exports/:name",
       "destination": "/api/gateway?route=exports&name=:name"
     }
-  ]
+  ],
+  "buildCommand": "npm run build"
 }
