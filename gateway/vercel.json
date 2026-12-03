@@ -1,0 +1,26 @@
+{
+  "framework": null,
+  "functions": {
+    "api/gateway.js": {
+      "maxDuration": 120
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/gateway?route=mcp"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/gateway?route=health"
+    },
+    {
+      "source": "/media/:name",
+      "destination": "/api/gateway?route=media&name=:name"
+    },
+    {
+      "source": "/exports/:name",
+      "destination": "/api/gateway?route=exports&name=:name"
+    }
+  ]
+}
