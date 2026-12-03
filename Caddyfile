@@ -1,0 +1,19 @@
+{
+  auto_https off
+  admin off
+}
+:{$PORT} {
+  @mcp path /mcp
+  handle @mcp {
+    reverse_proxy 127.0.0.1:8001 {
+      flush_interval -1
+    }
+  }
+  @media path /media/* /exports/* /health
+  handle @media {
+    reverse_proxy 127.0.0.1:8002
+  }
+  handle {
+    respond "Not found" 404
+  }
+}

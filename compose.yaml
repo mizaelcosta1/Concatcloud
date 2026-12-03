@@ -1,0 +1,14 @@
+services:
+  concat:
+    build: .
+    platform: linux/amd64
+    environment:
+      MCP_API_KEY: ${MCP_API_KEY:?Set MCP_API_KEY}
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - concat_data:/data
+    restart: unless-stopped
+volumes:
+  concat_data:
